@@ -1,0 +1,78 @@
+﻿
+@{
+    ViewData["Title"] = "Edit";
+}
+
+@model UpdateDepartmentDto
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-success text-white py-4 rounded-top-4">
+                    <h3 class="m-0 text-center">
+                        <i class="fa-solid fa-pen-to-square me-2"></i> Edit Department
+                    </h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-controller="Department" asp-action="Edit" method="post">
+
+                        @* Hidden Id *@
+                        <input asp-for="Id" type="hidden" />
+
+                        <span asp-validation-summary="ModelOnly" class="text-danger mb-3 d-block"></span>
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold"></label>
+                            <input asp-for="Name" class="form-control form-control-lg" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <!-- Code -->
+                        <div class="mb-3">
+                            <label asp-for="Code" class="form-label fw-bold"></label>
+                            <input asp-for="Code" class="form-control form-control-lg" />
+                            <span asp-validation-for="Code" class="text-danger"></span>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold"></label>
+                            <textarea asp-for="Description" rows="4" class="form-control form-control-lg"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <!-- Creation Date -->
+                        <div class="mb-3">
+                            <label asp-for="CreationData" class="form-label fw-bold"></label>
+                            <input asp-for="CreationData" type="date" class="form-control form-control-lg" />
+                            <span asp-validation-for="CreationData" class="text-danger"></span>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                                <i class="fa-solid fa-arrow-left me-2"></i> Back to List
+                            </a>
+
+                            <button type="submit" class="btn btn-success btn-lg px-4">
+                                <i class="fa-solid fa-check me-2"></i> Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+

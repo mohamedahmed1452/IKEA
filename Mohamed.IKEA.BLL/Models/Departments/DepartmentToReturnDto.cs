@@ -4,13 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Mohamed.IKEA.DAL.Models
+namespace Mohamed.IKEA.BLL.Models.Departments
 {
-	public  class Department:ModelBase
+	public class DepartmentToReturnDto
 	{
+		public int Id { get; set; }
 		public string Name { get; set; } = null!;
 		public string Code { get; set; } = null!;
-        public string Description { get; set; }=null!;
+		public string Description { get; set; } = null!;
 		public DateOnly CreationData { get; set; }
-    }
+
+	}
 }

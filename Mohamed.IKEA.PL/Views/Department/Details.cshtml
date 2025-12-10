@@ -1,0 +1,109 @@
+﻿@model DepartmentToReturnDetailDto
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white py-4 rounded-top-4">
+                    <h3 class="m-0 text-center">
+                        <i class="fa-solid fa-building me-2"></i> Department Details
+                    </h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- Main Info -->
+                    <h5 class="fw-bold mb-3 text-secondary">
+                        <i class="fa-solid fa-info-circle me-2"></i> General Information
+                    </h5>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Name:</label>
+                            <div class="fs-5">@Model.Name</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Code:</label>
+                            <div class="fs-5">@Model.Code</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="fw-bold">Description:</label>
+                        <div class="fs-5 text-muted">@Model.Description</div>
+                    </div>
+
+
+                    <!-- Metadata Section -->
+                    <h5 class="fw-bold mt-4 mb-3 text-secondary">
+                        <i class="fa-solid fa-database me-2"></i> Metadata
+                    </h5>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Date of Creation:</label>
+                            <div>@Model.CreationData.ToString("yyyy-MM-dd")</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Is Deleted:</label>
+                            <div>
+                                @if (Model.IsDeleted)
+                                {
+                                    <span class="badge bg-danger">Deleted</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Created By:</label>
+                            <div>@Model.CreatedBy</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Created On:</label>
+                            <div>@Model.CreatedOn.ToString("yyyy-MM-dd HH:mm")</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Last Modified By:</label>
+                            <div>@Model.LastModifiedBy</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Last Modified On:</label>
+                            <div>@Model.LastModifiedOn.ToString("yyyy-MM-dd HH:mm")</div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                            <i class="fa-solid fa-arrow-left me-2"></i> Back to List
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@Model.Id"
+                           class="btn btn-success btn-lg px-4">
+                            <i class="fa-solid fa-pen-to-square me-2"></i> Edit
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+

@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Mohamed.IKEA.DAL.Entities.Departments;
+using Mohamed.IKEA.DAL.Entities.Employees;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,5 +21,8 @@ namespace Mohamed.IKEA.DAL.Persistence.Data
         {
             
         }
+		
+		public DbSet<Department> Departments { get; set; }
+        public DbSet<Employee> Employees { get; set; }
     }
 }

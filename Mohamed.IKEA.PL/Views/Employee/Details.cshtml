@@ -1,0 +1,82 @@
+﻿@model EmployeeToReturnDetailDto
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow border-0 rounded-3">
+
+                <div class="card-header bg-info text-white text-center py-3">
+                    <h3 class="m-0">Employee Details</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <dl class="row">
+
+                        <dt class="col-sm-4 fw-bold">ID</dt>
+                        <dd class="col-sm-8">@Model.Id</dd>
+
+                        <dt class="col-sm-4 fw-bold">Name</dt>
+                        <dd class="col-sm-8">@Model.Name</dd>
+
+                        <dt class="col-sm-4 fw-bold">Age</dt>
+                        <dd class="col-sm-8">@Model.Age</dd>
+
+                        <dt class="col-sm-4 fw-bold">Salary</dt>
+                        <dd class="col-sm-8">@Model.Salary</dd>
+
+                        <dt class="col-sm-4 fw-bold">Email</dt>
+                        <dd class="col-sm-8">@Model.Email</dd>
+
+                        <dt class="col-sm-4 fw-bold">Gender</dt>
+                        <dd class="col-sm-8">@Model.Gender</dd>
+
+                        <dt class="col-sm-4 fw-bold">Employee Type</dt>
+                        <dd class="col-sm-8">@Model.EmployeeType</dd>
+
+                        <dt class="col-sm-4 fw-bold">Is Active</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.IsActive)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactive</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-4 fw-bold">Address</dt>
+                        <dd class="col-sm-8">@Model.Address</dd>
+
+                        <dt class="col-sm-4 fw-bold">Phone Number</dt>
+                        <dd class="col-sm-8">@Model.PhoneNumber</dd>
+
+                        <dt class="col-sm-4 fw-bold">Hiring Date</dt>
+                        <dd class="col-sm-8">@Model.HiringDate</dd>
+
+                    </dl>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                            <i class="fa-solid fa-arrow-left me-2"></i> Back to List
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@Model.Id"
+                           class="btn btn-warning btn-lg px-4">
+                            <i class="fa-solid fa-pen-to-square me-2"></i> Edit
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
